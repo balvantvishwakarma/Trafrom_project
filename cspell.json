@@ -1,0 +1,36 @@
+{
+  "version": "0.2",
+  "language": "en",
+  "words": [
+    "ap-south-1",
+    "ALB",
+    "ASG",
+    "Autoscaling",
+    "autoscaling",
+    "ChatOps",
+    "CIDR",
+    "CIDRs",
+    "CloudWatch",
+    "cutover",
+    "gp3",
+    "HashiCorp",
+    "hostnames",
+    "IaC",
+    "IMDSv2",
+    "LCU",
+    "OIDC",
+    "PagerDuty",
+    "runbook",
+    "Secretsmanager",
+    "subnet",
+    "subnets",
+    "tfvars",
+    "Trafrom",
+    "WAF"
+  ],
+  "ignorePaths": [
+    ".terraform/**",
+    "*.tfstate*",
+    "node_modules/**"
+  ]
+}

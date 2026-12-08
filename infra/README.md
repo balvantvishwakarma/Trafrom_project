@@ -1,30 +1,14 @@
 # Production 3-Tier AWS Infrastructure (Terraform)
 
-Internet-facing **Application Load Balancer** → **private Auto Scaling EC2 app tier** → **private RDS PostgreSQL data tier**, across **2 Availability Zones**.
+Internet-facing **Application Load Balancer** →
+**private Auto Scaling EC2 app tier** →
+**private RDS PostgreSQL data tier**, across **2 Availability Zones**.
 
 **Architecture specification:** [`ARCHITECTURE.md`](./ARCHITECTURE.md)
 
-```text
-                    ┌──────────────────────────────────────────┐
-                    │                 VPC 10.20.0.0/16         │
- Users/Internet     │                                          │
-        │           │  Public subnets (AZ-a / AZ-b)            │
-        ▼           │   ┌──────── ALB ────────┐                │
-   ┌────────┐       │   │                     │                │
-   │  ALB   │───────┼───┘                     │                │
-   └───┬────┘       │                         │                │
-       │            │  Private APP subnets                     │
-       ▼            │   ┌─────────┐   ┌─────────┐              │
-   Target Group     │   │ EC2/ASG │   │ EC2/ASG │  (+ NAT out) │
-                    │   └────┬────┘   └────┬────┘              │
-                    │        └──────┬──────┘                   │
-                    │               ▼                          │
-                    │  Private DB subnets                      │
-                    │        ┌──────────────┐                  │
-                    │        │ RDS Postgres │ (Multi-AZ opt.)  │
-                    │        └──────────────┘                  │
-                    └──────────────────────────────────────────┘
-```
+![AWS 3-tier architecture](./diagrams/aws-3tier-architecture.jpg)
+
+More visuals: [`diagrams/`](./diagrams/) · trust boundaries · request flow · Terraform modules
 
 ## Layout
 
@@ -44,10 +28,10 @@ infra/
 ## What you get
 
 | Tier | Components |
-|---|---|
+| --- | --- |
 | **Web** | Public subnets, Internet Gateway, ALB, HTTP listener |
 | **App** | Private subnets, NAT egress, Launch Template, ASG, CPU target tracking, IMDSv2, SSM |
-| **Data** | Isolated DB subnets (no internet route), RDS PostgreSQL, encryption, Secrets Manager creds |
+| **Data** | Isolated DB subnets (no internet route), RDS PostgreSQL, encryption, Secrets Manager credentials |
 | **Ops** | CloudWatch 5XX alarm, tags, outputs |
 
 ## Cost warning (read before apply)
