@@ -19,8 +19,8 @@ Hands-on Terraform learning path for DevOps engineers: **fundamentals → AWS pr
 | File / area | Purpose |
 |---|---|
 | [`TERRAFORM_PRODUCTION_GUIDE.md`](./TERRAFORM_PRODUCTION_GUIDE.md) | Production-level handbook: IaC, Terraform concepts, full command reference, state, security, cost, roadmap |
+| [`infra/`](./infra/) | **Production 3-tier AWS stack** (VPC, ALB, ASG, RDS) — start at [`infra/README.md`](./infra/README.md) |
 | `README.md` | Project overview and how to use this repo |
-| Future lessons / labs | Phase-wise Terraform code (coming as lessons progress) |
 
 ---
 
@@ -114,11 +114,11 @@ Trafrom_project/
 
 - [x] Production handbook (v1)
 - [x] Gitignore for Terraform / secrets
-- [ ] Phase 1 hands-on labs
-- [ ] AWS networking + compute labs
-- [ ] Modules + remote state
-- [ ] GitHub Actions pipeline
-- [ ] Capstone production projects
+- [x] Production 3-tier infra modules + `environments/prod`
+- [ ] Remote state bootstrap (S3 + lock)
+- [ ] HTTPS/ACM + WAF hardening
+- [ ] GitHub Actions OIDC pipeline
+- [ ] Capstone ECS / multi-env projects
 
 ---
 

@@ -1,0 +1,30 @@
+# Copy to terraform.tfvars (gitignored) and adjust.
+# WARNING: Applying this creates BILLABLE AWS resources.
+
+aws_region   = "ap-south-1"
+project_name = "three-tier"
+
+vpc_cidr                 = "10.20.0.0/16"
+public_subnet_cidrs      = ["10.20.0.0/24", "10.20.1.0/24"]
+private_app_subnet_cidrs = ["10.20.10.0/24", "10.20.11.0/24"]
+private_db_subnet_cidrs  = ["10.20.20.0/24", "10.20.21.0/24"]
+
+# Cost vs HA:
+# true  = one NAT (cheaper learning / small prod)
+# false = NAT per AZ (higher availability, higher cost)
+single_nat_gateway = true
+
+# Lock ALB to VPN/office when possible, e.g. ["203.0.113.10/32"]
+alb_ingress_cidrs = ["0.0.0.0/0"]
+
+app_instance_type = "t3.micro"
+asg_desired       = 2
+asg_min           = 2
+asg_max           = 4
+
+db_instance_class        = "db.t3.micro"
+db_multi_az              = true  # set false to cut RDS cost while learning
+db_deletion_protection   = true  # set false only when you plan to destroy
+db_skip_final_snapshot   = false # set true only for disposable labs
+
+health_check_path = "/"
