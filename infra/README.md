@@ -2,6 +2,8 @@
 
 Internet-facing **Application Load Balancer** → **private Auto Scaling EC2 app tier** → **private RDS PostgreSQL data tier**, across **2 Availability Zones**.
 
+**Architecture + variables + AWS login deep-dive (Hinglish):** [`ARCHITECTURE.md`](./ARCHITECTURE.md)
+
 ```text
                     ┌──────────────────────────────────────────┐
                     │                 VPC 10.20.0.0/16         │
